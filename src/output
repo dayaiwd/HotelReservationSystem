@@ -1,23 +1,23 @@
-C:\Users\Admin\.jdks\openjdk-21.0.2\bin\java.exe "-javaagent:C:\Новая папка\IntelliJ IDEA 2026.3.1\plugins\java\lib\idea_rt.jar=52850" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\Admin\IdeaProjects\HotelReservationSystem\out\production\HotelReservationSystem Main
-=== ROOMS ===
-Room #101 | Type: Standard | Price per night: 15000.0
-Room #202 | Type: Deluxe | Price per night: 25000.0
+C:\Users\Admin\.jdks\openjdk-21.0.2\bin\java.exe "-javaagent:C:\Новая папка\IntelliJ IDEA 2026.3.1\plugins\java\lib\idea_rt.jar=60137" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\Admin\IdeaProjects\HotelReservationSystem\out\production\HotelReservationSystem Main
+_ROOMS_
+Room #670 | Type: Standard | Price per night: 15000.0
+Room #222 | Type: Deluxe | Price per night: 25000.0
 
-=== GUESTS ===
-Guest ID: 1 | Name: Dana | Phone: 87011111111
-Guest ID: 2 | Name: Ali | Phone: 87022222222
+_GUESTS_
+Guest ID: 1 | Name: Dayana | Phone: 87756907990
+Guest ID: 2 | Name: Amina | Phone: 87788210407
 
-=== BOOKINGS ===
-Booking ID: 1 | Guest: Dana | Room #101 | Nights: 3 | Total: 45000.0
-Booking ID: 2 | Guest: Ali | Room #202 | Nights: 2 | Total: 50000.0
+_BOOKINGS_
+Booking ID: 1 | Guest: Dayana | Room #670 | Nights: 3 | Total: 45000.0
+Booking ID: 2 | Guest: Amina | Room #222 | Nights: 2 | Total: 50000.0
 
-=== UPDATING VIA SETTERS & GETTERS ===
-Updated Room 101 price: 18000.0
-Updated Guest Dana phone: 87779998877
-Updated Guest ID: 10, New Name: Alex
+_UPDATING VIA SETTERS & GETTERS_
+Updated Room 670 price: 18000.0
+Updated Guest Dayana phone: 87754786554
+Updated Guest ID: 10, New Name: Alina
 Updated Booking #2 nights: 4
 
-=== COMPARISON ===
+_COMPARISON_
 Booking 2 is more expensive.
 
 Process finished with exit code 0
