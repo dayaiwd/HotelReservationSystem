@@ -1,29 +1,21 @@
-public class Room {
-    private int roomNumber;
-    private String type;
+import java.util.Objects;
+
+public abstract class Room {
+    private final int roomNumber;
     private double pricePerNight;
 
-    public Room(int roomNumber, String type, double pricePerNight) {
+    public Room(int roomNumber, double pricePerNight) {
         this.roomNumber = roomNumber;
-        this.type = type;
-        this.pricePerNight = pricePerNight;
+        setPricePerNight(pricePerNight);
     }
+
+    public abstract String getType();
+
+    public abstract double calculatePrice(int nights);
 
     // Getters and Setters
     public int getRoomNumber() {
         return roomNumber;
-    }
-
-    public void setRoomNumber(int roomNumber) {
-        this.roomNumber = roomNumber;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     public double getPricePerNight() {
@@ -31,11 +23,27 @@ public class Room {
     }
 
     public void setPricePerNight(double pricePerNight) {
+        if (pricePerNight <= 0) {
+            throw new IllegalArgumentException("Price must be positive");
+        }
         this.pricePerNight = pricePerNight;
     }
 
-    // Method matching room1.displayInfo()
-    public void displayInfo() {
-        System.out.println("Room #" + roomNumber + " | Type: " + type + " | Price per night: " + pricePerNight);
+    @Override
+    public String toString() {
+        return "Room #" + roomNumber + " | Type: " + getType() + " | Price per night: " + pricePerNight;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Room)) return false;
+        Room other = (Room) o;
+        return roomNumber == other.roomNumber;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(roomNumber);
     }
 }
