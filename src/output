@@ -1,23 +1,72 @@
-C:\Users\Admin\.jdks\openjdk-21.0.2\bin\java.exe "-javaagent:C:\Новая папка\IntelliJ IDEA 2026.3.1\plugins\java\lib\idea_rt.jar=60137" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\Admin\IdeaProjects\HotelReservationSystem\out\production\HotelReservationSystem Main
+/Users/dayanaburkutbayeva/Library/Java/JavaVirtualMachines/openjdk-21.0.2/Contents/Home/bin/java -javaagent:/Applications/IntelliJ IDEA 2.app/Contents/plugins/java/lib/idea_rt.jar=49729 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /Users/dayanaburkutbayeva/IdeaProjects/HotelReservationSystem/out/production/HotelReservationSystem Main
+Hotel Astana | Rooms: 4 | Guests: 3 | Bookings: 4
+
 _ROOMS_
 Room #670 | Type: Standard | Price per night: 15000.0
-Room #222 | Type: Deluxe | Price per night: 25000.0
+Room #222 | Type: Deluxe | Price per night: 25000.0 | Breakfast: 3000.0
+Room #105 | Type: Standard | Price per night: 12000.0
+Room #301 | Type: Deluxe | Price per night: 32000.0 | Breakfast: 4000.0
 
 _GUESTS_
 Guest ID: 1 | Name: Dayana | Phone: 87756907990
-Guest ID: 2 | Name: Amina | Phone: 87788210407
+VIP Guest ID: 2 | Name: Amina | Phone: 87788210407 | Discount: 10%
+Guest ID: 3 | Name: Timur | Phone: 87000000003
 
 _BOOKINGS_
 Booking ID: 1 | Guest: Dayana | Room #670 | Nights: 3 | Total: 45000.0
-Booking ID: 2 | Guest: Amina | Room #222 | Nights: 2 | Total: 50000.0
+Booking ID: 2 | Guest: Amina | Room #222 | Nights: 2 | Total: 50400.0
+Booking ID: 3 | Guest: Timur | Room #301 | Nights: 1 | Total: 36000.0
+Booking ID: 4 | Guest: Dayana | Room #105 | Nights: 5 | Total: 60000.0
 
-_UPDATING VIA SETTERS & GETTERS_
-Updated Room 670 price: 18000.0
-Updated Guest Dayana phone: 87754786554
-Updated Guest ID: 10, New Name: Alina
-Updated Booking #2 nights: 4
+_SEARCHING_
+Room 222: Room #222 | Type: Deluxe | Price per night: 25000.0 | Breakfast: 3000.0
+Room 999: null
+Guest 'amina': VIP Guest ID: 2 | Name: Amina | Phone: 87788210407 | Discount: 10%
 
-_COMPARISON_
-Booking 2 is more expensive.
+_FILTER: DELUXE ROOMS_
+Room #222 | Type: Deluxe | Price per night: 25000.0 | Breakfast: 3000.0
+Room #301 | Type: Deluxe | Price per night: 32000.0 | Breakfast: 4000.0
+
+_FILTER: ROOMS UP TO 15000_
+Room #670 | Type: Standard | Price per night: 15000.0
+Room #105 | Type: Standard | Price per night: 12000.0
+
+_FILTER: BOOKINGS OF DAYANA_
+Booking ID: 1 | Guest: Dayana | Room #670 | Nights: 3 | Total: 45000.0
+Booking ID: 4 | Guest: Dayana | Room #105 | Nights: 5 | Total: 60000.0
+
+_SORT: ROOMS BY PRICE_
+Room #105 | Type: Standard | Price per night: 12000.0
+Room #670 | Type: Standard | Price per night: 15000.0
+Room #222 | Type: Deluxe | Price per night: 25000.0 | Breakfast: 3000.0
+Room #301 | Type: Deluxe | Price per night: 32000.0 | Breakfast: 4000.0
+
+_SORT: GUESTS BY NAME_
+VIP Guest ID: 2 | Name: Amina | Phone: 87788210407 | Discount: 10%
+Guest ID: 1 | Name: Dayana | Phone: 87756907990
+Guest ID: 3 | Name: Timur | Phone: 87000000003
+
+_SORT: BOOKINGS BY TOTAL (HIGH TO LOW)_
+Booking ID: 4 | Guest: Dayana | Room #105 | Nights: 5 | Total: 60000.0
+Booking ID: 2 | Guest: Amina | Room #222 | Nights: 2 | Total: 50400.0
+Booking ID: 1 | Guest: Dayana | Room #670 | Nights: 3 | Total: 45000.0
+Booking ID: 3 | Guest: Timur | Room #301 | Nights: 1 | Total: 36000.0
+
+_POLYMORPHISM: PRICE FOR 2 NIGHTS_
+Standard #670: 30000.0
+Deluxe #222: 56000.0
+Standard #105: 24000.0
+Deluxe #301: 72000.0
+
+_EQUALS & HASHCODE_
+room1 == sameRoom: false
+room1.equals(sameRoom): true
+room1.equals(room2): false
+Same hashCode: true
+Duplicate room added: false
+
+_ENCAPSULATION_
+New price of room 670: 18000.0
+Error: Price must be positive
 
 Process finished with exit code 0
