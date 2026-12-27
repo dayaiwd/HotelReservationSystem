@@ -1,42 +1,16 @@
-public class Guest {
-    private int guestId;
-    private String name;
-    private String phoneNumber;
+public class Guest extends Person {
 
     // Constructor
-    public Guest(int guestId, String name, String phoneNumber) {
-        this.guestId = guestId;
-        this.name = name;
-        this.phoneNumber = phoneNumber;
+    public Guest(int id, String name, String phoneNumber) {
+        super(id, name, phoneNumber);
     }
 
-    // Getters and Setters
-    public int getGuestId() {
-        return guestId;
+    @Override
+    public String getRole() {
+        return "Guest";
     }
 
-    public void setGuestId(int guestId) {
-        this.guestId = guestId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    // Display method
-    public void displayInfo() {
-        System.out.println("Guest ID: " + guestId + " | Name: " + name + " | Phone: " + phoneNumber);
+    public double getDiscount() {
+        return 0;
     }
 }
