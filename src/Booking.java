@@ -1,14 +1,16 @@
+import java.util.Objects;
+
 public class Booking {
-    private int bookingId;
+    private final int bookingId;
     private Room room;
     private Guest guest;
     private int nights;
 
     public Booking(int bookingId, Room room, Guest guest, int nights) {
         this.bookingId = bookingId;
-        this.room = room;
-        this.guest = guest;
-        this.nights = nights;
+        setRoom(room);
+        setGuest(guest);
+        setNights(nights);
     }
 
     // Getters and Setters
@@ -16,15 +18,14 @@ public class Booking {
         return bookingId;
     }
 
-    public void setBookingId(int bookingId) {
-        this.bookingId = bookingId;
-    }
-
     public Room getRoom() {
         return room;
     }
 
     public void setRoom(Room room) {
+        if (room == null) {
+            throw new IllegalArgumentException("Booking must have a room");
+        }
         this.room = room;
     }
 
@@ -33,6 +34,9 @@ public class Booking {
     }
 
     public void setGuest(Guest guest) {
+        if (guest == null) {
+            throw new IllegalArgumentException("Booking must have a guest");
+        }
         this.guest = guest;
     }
 
@@ -41,20 +45,36 @@ public class Booking {
     }
 
     public void setNights(int nights) {
+        if (nights <= 0) {
+            throw new IllegalArgumentException("Nights must be positive");
+        }
         this.nights = nights;
     }
 
     // Method matching booking1.calculateTotal()
     public double calculateTotal() {
-        return room.getPricePerNight() * nights;
+        return room.calculatePrice(nights) * (1 - guest.getDiscount());
     }
 
-    // Method matching booking1.displayInfo()
-    public void displayInfo() {
-        System.out.println("Booking ID: " + bookingId +
+    @Override
+    public String toString() {
+        return "Booking ID: " + bookingId +
                 " | Guest: " + guest.getName() +
                 " | Room #" + room.getRoomNumber() +
                 " | Nights: " + nights +
-                " | Total: " + calculateTotal());
+                " | Total: " + calculateTotal();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Booking)) return false;
+        Booking other = (Booking) o;
+        return bookingId == other.bookingId;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(bookingId);
     }
 }
